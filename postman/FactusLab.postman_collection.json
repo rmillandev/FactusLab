@@ -6,80 +6,570 @@
   "item": [
     {
       "name": "Health",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/health"
-      },
-      "event": [
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "pm.test('API y SDK disponibles', () => {",
-              "  pm.expect(pm.response.json()).to.deep.equal({ status: 'ok', sdkVersion: '0.1.0' });",
-              "});"
-            ]
-          }
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('API y SDK disponibles', () => {",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ status: 'ok', sdkVersion: '0.1.0' });",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/factus/auth/test"
-      },
-      "event": [
+      "name": "Authentication",
+      "item": [
         {
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
-            ]
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/factus/auth/test"
           },
-          "listen": "test"
+          "event": [
+            {
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
+                ]
+              },
+              "listen": "test"
+            }
+          ],
+          "name": "Auth Test"
+        },
+        {
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/auth/status"
+          },
+          "event": [
+            {
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
+                ]
+              },
+              "listen": "test"
+            }
+          ],
+          "name": "Auth Status"
         }
-      ],
-      "name": "Auth Test"
+      ]
     },
     {
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/factus/auth/status"
-      },
-      "event": [
+      "name": "Company",
+      "item": [
         {
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
-            ]
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/company"
           },
-          "listen": "test"
+          "event": [
+            {
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              },
+              "listen": "test"
+            }
+          ],
+          "name": "Get Company"
         }
-      ],
-      "name": "Auth Status"
+      ]
     },
     {
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/factus/company"
-      },
-      "event": [
+      "name": "Catalogs",
+      "item": [
         {
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
-            ]
+          "name": "countries",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/countries"
           },
-          "listen": "test"
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/departments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "municipalities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/municipalities?departmentCode=05&name=medellin"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "measurement-units",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/measurement-units"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "identification-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/identification-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "legal-organizations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/legal-organizations"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "tributes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/tributes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "taxes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/taxes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "withholding-taxes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/withholding-taxes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "payment-forms",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/payment-forms"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "payment-methods",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/payment-methods"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "document-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/document-types?code=01"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "numbering-document-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/numbering-document-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "operation-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/operation-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "fiscal-responsibilities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/fiscal-responsibilities"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "product-standards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/product-standards"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "currencies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/currencies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "credit-note-reasons",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/credit-note-reasons"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "debit-note-reasons",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/debit-note-reasons"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "credit-note-operation-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/credit-note-operation-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "debit-note-operation-types",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/catalogs/debit-note-operation-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Catálogo local', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
         }
-      ],
-      "name": "Get Company"
+      ]
+    },
+    {
+      "name": "Numbering Ranges",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/numbering-ranges?document=21&is_active=1&page=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Clave fiscal excluida', () => pm.expect(pm.response.text()).not.to.include('technical_key'));",
+                  "pm.test('Página solicitada', () => pm.expect(pm.response.json().pagination.current_page).to.equal(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DIAN",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/numbering-ranges/dian"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Clave fiscal excluida', () => pm.expect(pm.response.text()).not.to.include('technical_key'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/factus/numbering-ranges/{{numberingRangeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Clave fiscal excluida', () => pm.expect(pm.response.text()).not.to.include('technical_key'));",
+                  "pm.test('ID seleccionado', () => pm.expect(String(pm.response.json().data.id)).to.equal(String(pm.variables.get('numberingRangeId'))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "numberingRangeId",
+      "value": "",
+      "type": "string"
     }
   ]
 }

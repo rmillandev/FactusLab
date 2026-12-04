@@ -18,7 +18,7 @@ import {
 import type { Response } from 'express';
 
 @Catch(FactusError)
-class FactusLabFilter implements ExceptionFilter {
+export class FactusLabFilter implements ExceptionFilter {
   catch(error: FactusError, host: ArgumentsHost) {
     const status =
       error instanceof FactusConfigError

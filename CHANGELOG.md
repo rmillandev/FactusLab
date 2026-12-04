@@ -1,5 +1,10 @@
 # Changelog
 
+## Sin publicar — Fase 03
+
+- 21 catálogos locales con fuentes oficiales, búsqueda y actualización manual.
+- Consulta de rangos por instancia, paginación y evaluación orientativa. API local con claves técnicas excluidas y colección Postman organizada.
+
 ## Sin publicar — Fase 02
 
 - Autenticación y renovación por instancia con expiración del proveedor, rotación, control de concurrencia y aislamiento entre empresas.

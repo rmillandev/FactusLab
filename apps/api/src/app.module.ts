@@ -1,16 +1,16 @@
-import { FactusController } from './factus.controller';
+import { FactusModule } from './factus.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { resolve } from 'node:path';
-import { factusProvider } from './factus.provider';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ envFilePath: resolve(__dirname, '../../../.env') }),
+    FactusModule,
   ],
-  controllers: [AppController, FactusController],
-  providers: [AppService, factusProvider],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

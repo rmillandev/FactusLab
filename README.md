@@ -53,3 +53,7 @@ La planificación está en [docs/ROADMAP.md](docs/ROADMAP.md). La integración f
 | GET /api/factus/company | Información de la empresa autenticada |
 
 Sin credenciales completas, Auth Test y Get Company devuelven 503 con `FACTUS_CONFIG`. Los rechazos HTTP 400, 401, 403 y 429 conservan el estado. Los timeouts se traducen en 504 y otros fallos del proveedor en 502. Los errores del laboratorio contienen código y mensaje seguros. `pnpm test` ejecuta las pruebas automatizadas con Fetch simulado.
+
+## Catálogos y rangos
+
+La fase 03 incorpora 21 catálogos locales y consultas autenticadas de rangos. Para probar desde Postman, inicia la API con `pnpm dev`, selecciona **FactusLab local** y abre las carpetas **Catalogs** y **Numbering Ranges**. El listado admite filtros y la solicitud **Detail** usa la variable local `numberingRangeId`. [Rutas, fuentes y guía de prueba](docs/FASE-03.md)

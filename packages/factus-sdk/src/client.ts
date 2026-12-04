@@ -1,4 +1,6 @@
 import { companyService } from './companies.js';
+import { CatalogService } from './catalogs.js';
+import { numberingRangeService } from './numbering-ranges.js';
 import { TokenManager, InvalidRefreshGrant } from './auth.js';
 import type { FactusAuth } from './auth.js';
 import { normalizeConfig } from './config.js';
@@ -82,10 +84,18 @@ function prepare(
 }
 
 export class FactusClient {
+  readonly #catalogs = new CatalogService();
+  readonly #numberingRanges: ReturnType<typeof numberingRangeService>;
   readonly #config: ReturnType<typeof normalizeConfig>;
   readonly #tokens: TokenManager;
   readonly #auth: FactusAuth;
   readonly #companies: { get(): Promise<unknown> };
+  get catalogs() {
+    return this.#catalogs;
+  }
+  get numberingRanges() {
+    return this.#numberingRanges;
+  }
   get auth() {
     return this.#auth;
   }
@@ -106,6 +116,7 @@ export class FactusClient {
       clear: () => this.#tokens.clear(),
     });
     this.#companies = companyService(this.#tokens);
+    this.#numberingRanges = numberingRangeService(this.#tokens);
   }
 
   request(

@@ -82,3 +82,19 @@ Para una ruta protegida usa `request(path, { protected: true })`. El SDK añade 
 El consumidor puede mantener una instancia por clave compuesta de identificador interno de empresa, ambiente y versión de credenciales. Resuelve esa clave a partir de la empresa autorizada para la operación. Al rotar credenciales crea una instancia nueva y retira la anterior con `auth.clear()`. Evita usar secretos o tokens como claves.
 
 La configuración se copia al construir el cliente. Cada instancia tiene su propia sesión y su propia operación pendiente. Un reinicio pierde la caché. Dos procesos o réplicas mantienen cachés independientes y pueden autenticarse simultáneamente. FactusLab mantiene una sola instancia para su sandbox local.
+
+## Catálogos y numeración
+
+```ts
+import { CatalogService, FactusClient, evaluateNumberingRange } from '@noxusbyte/factus-sdk';
+
+const municipios = new CatalogService().municipalities({ departmentCode: '05', name: 'medellin' });
+const factus = new FactusClient(credenciales);
+const pais = factus.catalogs.countries({ code: 'CO' });
+const pagina = await factus.numberingRanges.list({ document: '21', is_active: 1, page: 1 });
+const { data: rango } = await factus.numberingRanges.findById(idElegidoParaElEstablecimiento);
+const evaluacion = evaluateNumberingRange(rango, '21');
+const asociados = await factus.numberingRanges.listDian();
+```
+
+Las respuestas de rangos del SDK son privadas de la empresa y pueden contener la clave técnica. El laboratorio omite ese campo. La evaluación es orientativa y el consumidor elige el rango. [Métodos, tipos, fuentes y actualización](../../docs/FASE-03.md)
