@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "pnpm -r run build",
+    "dev": "pnpm --filter @noxusbyte/factus-sdk build && pnpm --filter api start:dev",
+    "lint": "pnpm --filter api lint && node apps/api/node_modules/eslint/bin/eslint.js --config apps/api/eslint.config.mjs packages/factus-sdk/src",
+    "format": "pnpm --filter api format && node apps/api/node_modules/prettier/bin/prettier.cjs --config apps/api/.prettierrc --write \"packages/factus-sdk/src/**/*.ts\"",
+    "typecheck": "pnpm --filter @noxusbyte/factus-sdk typecheck && pnpm --filter @noxusbyte/factus-sdk build && pnpm --filter api typecheck",
+    "test": "pnpm --filter @noxusbyte/factus-sdk build && pnpm --filter api test --runInBand && pnpm --filter api test:e2e --runInBand"
   },
   "keywords": [],
   "author": "",

@@ -23,6 +23,13 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  it('GET /api/health informa la versión del SDK', () => {
+    return request(app.getHttpServer())
+      .get('/api/health')
+      .expect(200)
+      .expect({ status: 'ok', sdkVersion: '0.1.0' });
+  });
+
   afterEach(async () => {
     await app.close();
   });

@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "FactusLab local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Salud de la API y versión del SDK",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('API y SDK disponibles', () => {",
+              "  pm.expect(pm.response.json()).to.deep.equal({ status: 'ok', sdkVersion: '0.1.0' });",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
