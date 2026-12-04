@@ -1,0 +1,45 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Archivos compilados
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Paquetes generados del SDK
+*.tgz
+
+# Pruebas y cobertura
+coverage/
+.nyc_output/
+
+# Caché
+.cache/
+.eslintcache
+*.tmp
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Entornos de Postman con credenciales
+*.postman_environment.json
+!*.example.postman_environment.json
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*.swo
