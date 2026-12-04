@@ -1,5 +1,11 @@
 # Changelog
 
+## Sin publicar — Fase 02
+
+- Autenticación y renovación por instancia con expiración del proveedor, rotación, control de concurrencia y aislamiento entre empresas.
+- Consulta de empresa protegida, recuperación acotada ante 401 y endpoints de laboratorio restringidos a loopback.
+- Colección Postman con entorno local y pruebas Jest de OAuth2 y aislamiento.
+
 ## Sin publicar — Fase 01
 
 - FactusClient con configuración externa, transporte Fetch, cinco métodos, formularios, JSON, texto y binarios.

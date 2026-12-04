@@ -44,7 +44,11 @@ export function normalizeConfig(config: FactusConfig) {
       'Las cuatro credenciales deben proporcionarse juntas y con contenido.',
     );
   }
+  const { refreshMarginSeconds = 60 } = config;
+  if (!Number.isSafeInteger(refreshMarginSeconds) || refreshMarginSeconds < 0)
+    throw new FactusConfigError('Margen de renovación inválido.');
   return {
+    refreshMarginSeconds,
     base,
     timeoutMs,
     transport,

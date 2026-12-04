@@ -4,6 +4,7 @@ export interface FactusConfig {
   clientSecret?: string;
   username?: string;
   password?: string;
+  refreshMarginSeconds?: number;
   timeoutMs?: number;
   fetch?: typeof fetch;
 }
@@ -11,6 +12,7 @@ export interface FactusConfig {
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type ResponseType = 'auto' | 'json' | 'text' | 'binary';
 export interface FactusRequest {
+  protected?: boolean;
   method?: HttpMethod;
   query?: URLSearchParams | Record<string, string | number | boolean>;
   headers?: HeadersInit;

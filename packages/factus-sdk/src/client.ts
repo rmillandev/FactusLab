@@ -1,3 +1,6 @@
+import { companyService } from './companies.js';
+import { TokenManager, InvalidRefreshGrant } from './auth.js';
+import type { FactusAuth } from './auth.js';
 import { normalizeConfig } from './config.js';
 import {
   FactusCancelledError,
@@ -17,7 +20,7 @@ import type {
 const methods = new Set<HttpMethod>(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
 const formats = new Set<ResponseType>(['auto', 'json', 'text', 'binary']);
 
-function requestUrl(base: URL, path: string, query: FactusRequest['query']) {
+function requestUrl(base: URL, path: string, query?: FactusRequest['query']) {
   if (
     typeof path !== 'string' ||
     !path ||
@@ -80,8 +83,29 @@ function prepare(
 
 export class FactusClient {
   readonly #config: ReturnType<typeof normalizeConfig>;
+  readonly #tokens: TokenManager;
+  readonly #auth: FactusAuth;
+  readonly #companies: { get(): Promise<unknown> };
+  get auth() {
+    return this.#auth;
+  }
+  get companies() {
+    return this.#companies;
+  }
   constructor(config: FactusConfig = {}) {
     this.#config = normalizeConfig(config);
+    this.#tokens = new TokenManager(this.#config, (path, options, refresh) => {
+      if (this.#config.base.origin !== 'https://api-sandbox.factus.com.co')
+        throw new FactusConfigError('OAuth requiere el sandbox oficial.');
+      return this.#send(path, options, refresh);
+    });
+    this.#auth = Object.freeze({
+      authenticate: (options?: { force?: boolean }) =>
+        this.#tokens.authenticate(options?.force),
+      getStatus: () => this.#tokens.status(),
+      clear: () => this.#tokens.clear(),
+    });
+    this.#companies = companyService(this.#tokens);
   }
 
   request(
@@ -98,6 +122,19 @@ export class FactusClient {
   ): Promise<T | undefined>;
   request(path: string, options?: FactusRequest): Promise<unknown>;
   async request(path: string, options: FactusRequest = {}): Promise<unknown> {
+    if (options.protected) {
+      requestUrl(this.#config.base, path);
+      return this.#tokens.protectedRequest(path, options);
+    }
+    return this.#send(path, options);
+  }
+
+  async #send(
+    path: string,
+    options: FactusRequest,
+    refresh = false,
+  ): Promise<unknown> {
+    let invalidGrant = false;
     const { method = 'GET', responseType = 'auto', signal } = options;
     if (
       !methods.has(method) ||
@@ -133,7 +170,17 @@ export class FactusClient {
       });
       context.status = response.status;
       if (!response.ok) {
-        void response.body?.cancel().catch(() => undefined);
+        if (refresh && (response.status === 400 || response.status === 401)) {
+          const detail: unknown = await response.json().catch(() => null);
+          combined.throwIfAborted();
+          invalidGrant =
+            typeof detail === 'object' &&
+            detail !== null &&
+            'error' in detail &&
+            detail.error === 'invalid_grant';
+        } else {
+          void response.body?.cancel().catch(() => undefined);
+        }
       } else if (
         response.status === 204 ||
         response.status === 205 ||
@@ -187,6 +234,8 @@ export class FactusClient {
         throw new FactusResponseError('Respuesta JSON inválida.', context);
       }
     }
+    if (invalidGrant)
+      throw new InvalidRefreshGrant('Refresh token rechazado.', context);
     throw new FactusHttpError(
       'El servidor respondió con HTTP ' + response.status + '.',
       context,

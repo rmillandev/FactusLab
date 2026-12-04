@@ -15,3 +15,4 @@ export type {
   HttpMethod,
   ResponseType,
 } from './types.js';
+export type { AuthStatus, FactusAuth } from './auth.js';

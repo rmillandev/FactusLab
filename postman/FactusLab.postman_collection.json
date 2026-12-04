@@ -3,15 +3,9 @@
     "name": "FactusLab local",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://127.0.0.1:3000"
-    }
-  ],
   "item": [
     {
-      "name": "Salud de la API y versión del SDK",
+      "name": "Health",
       "request": {
         "method": "GET",
         "url": "{{baseUrl}}/api/health"
@@ -30,6 +24,62 @@
           }
         }
       ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/factus/auth/test"
+      },
+      "event": [
+        {
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
+            ]
+          },
+          "listen": "test"
+        }
+      ],
+      "name": "Auth Test"
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/factus/auth/status"
+      },
+      "event": [
+        {
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Estado seguro', () => pm.expect(pm.response.json()).to.have.all.keys('authenticated','expiresAt','expiresInSeconds','hasRefreshToken'));"
+            ]
+          },
+          "listen": "test"
+        }
+      ],
+      "name": "Auth Status"
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/factus/company"
+      },
+      "event": [
+        {
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          },
+          "listen": "test"
+        }
+      ],
+      "name": "Get Company"
     }
   ]
 }
