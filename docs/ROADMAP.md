@@ -1,7 +1,7 @@
 # Roadmap de FactusLab
 
-- **Fase 00** — Inicialización y configuración del monorepo.
-- **Fase 01** — Núcleo del SDK y cliente HTTP con Fetch.
+- **Fase 00 (completada)** — Inicialización y configuración del monorepo.
+- **Fase 01 (completada)** — Núcleo del SDK y cliente HTTP con Fetch.
 - **Fase 02** — Autenticación OAuth2 y renovación de tokens.
 - **Fase 03** — Catálogos y rangos de numeración.
 - **Fase 04** — Facturación electrónica.
@@ -13,4 +13,4 @@
 - **Fase 10** — Empaquetado y distribución.
 - **Fase 11** — Documentación final.
 
-La fase 01 requiere autorización.
+La fase 02 requiere autorización.
